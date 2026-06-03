@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sky Blue Airlines - Flights</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0b1120;
+    color:#f8fafc;
+}
+
+nav{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#0f172a;
+    position:sticky;
+    top:0;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:#cbd5e1;
+    text-decoration:none;
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    padding:0 8%;
+    background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05');
+    background-size:cover;
+}
+
+.hero-content h1{
+    font-size:65px;
+}
+
+.btn{
+    padding:14px 30px;
+    border:none;
+    border-radius:40px;
+    background:#38bdf8;
+    cursor:pointer;
+}
+
+.flights{
+    padding:80px 8%;
+}
+
+.flight-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.flight-card{
+    background:#111827;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.flight-card img{
+    width:100%;
+    height:220px;
+}
+
+.flight-info{
+    padding:20px;
+}
+
+.price{
+    color:#38bdf8;
+    margin-top:10px;
+}
+
+.booking{
+    padding:80px 8%;
+}
+
+.booking-box{
+    background:#111827;
+    padding:40px;
+    border-radius:20px;
+}
+
+.booking-form{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+input,select{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#0f172a;
+    color:white;
+}
+
+.result-box{
+    margin-top:20px;
+    padding:20px;
+    background:#0f172a;
+    border-radius:15px;
+}
+.heading{
+    text-align: center;
+}
+.pricing-card{
+    background:linear-gradient(135deg,#0f172a,#111827);
+    padding:40px;
+    border-radius:25px;
+    color:#e2e8f0;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    border:1px solid rgba(56,189,248,0.2);
+    max-width:900px;
+    margin:auto;
+    transition:0.4s;
+}
+
+.pricing-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 25px 80px rgba(56,189,248,0.15);
+}
+
+.pricing-card h2{
+    color:#38bdf8;
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.pricing-card p{
+    line-height:1.8;
+    margin-bottom:15px;
+    font-size:15px;
+    color:#cbd5e1;
+}
+
+.pricing-card b{
+    color:white;
+}
+
+.pricing-btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#38bdf8;
+    color:#0b1120;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.pricing-btn:hover{
+    background:#0284c7;
+    color:white;
+    transform:translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2 style="color:#38bdf8;">SkyBlue</h2>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="flights.html">Flights</a></li>
+<li><a href="destinations.html">destinations</a></li>
+<li><a href="services.html">services</a></li>
+<li><a href="contact.html">contact</a></li>
+
+</ul>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Luxury Flights</h1>
+<p>Book premium travel</p>
+<br>
+<button class="btn hero-btn">Book Flight</button>
+</div>
+</section>
+<br><br><br>
+<div class="heading"><h1>Book Your Flight Now!!</h1></div>
+
+<section class="booking" id="searchFlights">
+<div class="booking-box">
+<h2>Reserve seat</h2>
+<br><br>
+
+<div class="booking-form">
+<input type="text" placeholder="From">
+<input type="text" placeholder="To">
+<input type="date">
+
+<select>
+<option>Economy</option>
+<option>Business</option>
+<option>First Class</option>
+</select>
+</div>
+<br><br>
+<button class="btn booking-btn">Search Flights</button>
+
+</div>
+</section>
+<div class="pricing-card">
+
+    <h2>✈️ Transparent Fare Policy</h2>
+
+    <p>
+        At Sky Blue Airlines, we believe in clear, fair, and premium pricing for all travelers.
+        Our fares are designed to match international aviation standards while maintaining luxury,
+        comfort, and world-class service quality.
+    </p>
+
+    <p>
+        🌍 <b>International Flights:</b> For all international destinations across Europe, Middle East,
+        Asia, and beyond, we charge a standard premium fare of <b>$700</b>. This includes luxury seating,
+        in-flight entertainment, gourmet dining, priority boarding, and full baggage handling support.
+    </p>
+
+    <p>
+        🇵🇰 <b>Domestic Flights (Within Pakistan):</b> For all national routes including Karachi, Lahore,
+        Islamabad, and other cities, our fare starts from <b>$200</b>. This includes comfortable seating,
+        fast boarding, baggage assistance, and reliable on-time service.
+    </p>
+
+    <p>
+        💼 All tickets are designed to provide maximum comfort, safety, and luxury experience.
+        Business class upgrades, VIP lounge access, and private services are available upon request.
+    </p>
+
+    <p>
+        🛫 Additional benefits include:
+        priority check-in, 24/7 customer support, flexible rescheduling options, and exclusive travel assistance.
+    </p>
+
+
+</div>
+
+
+
+<section class="flights">
+<div class="flight-container">
+
+<!-- CARD 1 -->
+<div class="flight-card">
+<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c">
+<div class="flight-info">
+<h3>Dubai</h3>
+<p>Luxury skyline</p>
+<div class="price">$499</div>
+<button class="btn reserve">Reserve Seat</button>
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="flight-card">
+<img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34">
+<div class="flight-info">
+<h3>Paris</h3>
+<p>City of lights</p>
+<div class="price">$799</div>
+<button class="btn reserve">Reserve Seat</button>
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="flight-card">
+<img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200">
+<div class="flight-info">
+<h3>Turkey</h3>
+<p>Beautiful views</p>
+<div class="price">$650</div>
+<button class="btn reserve">Reserve Seat</button>
+</div>
+</div>
+
+
+
+</div>
+</section>
+
+
+
+<footer style="text-align:center;padding:30px;">
+© 2026 Sky Blue Airlines
+</footer>
+
+<script>
+
+// HERO SCROLL
+document.querySelector(".hero .btn").addEventListener("click", () => {
+    document.querySelector(".booking").scrollIntoView({ behavior: "smooth" });
+});
+
+
+// RESERVE BUTTONS
+
+document.querySelectorAll(".flight-card .btn").forEach(btn => {
+    btn.addEventListener("click", function() {
+         document.querySelector("#searchFlights")
+        .scrollIntoView({ behavior: "smooth" });
+
+        const card = this.closest(".flight-card");
+        
+        
+    });
+});
+
+
+// SEARCH + SHOW RESULT BOX
+document.querySelector(".booking-btn").addEventListener("click", function () {
+
+    const from = document.querySelector('input[placeholder="From"]').value;
+    const to = document.querySelector('input[placeholder="To"]').value;
+    const date = document.querySelector('input[type="date"]').value;
+    const flightClass = document.querySelector("select").value;
+
+    if (from === "" || to === "" || date === "") {
+        alert("Please fill all booking details ✈️");
+        return;
+    }
+
+    // remove old result
+    const old = document.querySelector(".result-box");
+    if (old) old.remove();
+
+    const box = document.createElement("div");
+    box.classList.add("result-box");
+
+    box.style.marginTop = "30px";
+    box.style.padding = "25px";
+    box.style.borderRadius = "20px";
+    box.style.background = "#131d3f";
+    box.style.color = "white";
+
+    const flightNumber = "SB-" + Math.floor(Math.random() * 9000 + 1000);
+
+    box.innerHTML = `
+        <h3 style="color:#5cc8ff;">Flight Found ✈️</h3>
+        <p><b>From:</b> ${from}</p>
+        <p><b>To:</b> ${to}</p>
+        <p><b>Date:</b> ${date}</p>
+        <p><b>Class:</b> ${flightClass}</p>
+
+        <button id="confirmBtn"
+        style="margin-top:20px;padding:12px 25px;border:none;border-radius:30px;background:#5cc8ff;color:#000;cursor:pointer;">
+        Confirm Booking
+        </button>
+    `;
+
+    document.querySelector(".booking-box").appendChild(box);
+
+
+    // ✅ IMPORTANT: Confirm button click (NEW PAGE OPEN)
+    document.querySelector("#confirmBtn").addEventListener("click", function () {
+
+        const win = window.open("", "_blank");
+
+        const departureTime = "08:30 AM";
+        const arrivalTime = "02:45 PM";
+        const duration = "6h 15m";
+
+        win.document.write(`
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ticket</title>
+<style>
+body{
+    margin:0;
+    font-family:Poppins,sans-serif;
+    background:#050816;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.box{
+    width:90%;
+    max-width:700px;
+    background:#101936;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+}
+
+.tick{
+    font-size:50px;
+    width:90px;
+    height:90px;
+    background:#5cc8ff;
+    color:#050816;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:auto;
+}
+
+h1{ color:#5cc8ff; }
+
+.info{
+    text-align:left;
+    margin-top:25px;
+}
+
+.info p{
+    background:#182449;
+    padding:12px;
+    border-radius:10px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    border-radius:40px;
+    background:#5cc8ff;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <div class="tick">✓</div>
+    <h1>Add Payment to Confirm Flight</h1>
+
+    <div class="info">
+        <p><b>Flight:</b> ${flightNumber}</p>
+        <p><b>From:</b> ${from}</p>
+        <p><b>To:</b> ${to}</p>
+        <p><b>Date:</b> ${date}</p>
+        <p><b>Departure:</b> ${departureTime}</p>
+        <p><b>Arrival:</b> ${arrivalTime}</p>
+        <p><b>Duration:</b> ${duration}</p>
+        <p><b>Class:</b> ${flightClass}</p>
+    </div>
+
+    <a href="payment.html"><button class="btn">Proceed to pay</button></a>
+
+</div>
+
+</body>
+</html>
+        `);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

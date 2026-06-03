@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - Sky Blue Airlines</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:Poppins;
+    background:#070b1a;
+    color:white;
+}
+
+/* CONTAINER */
+.payment-container{
+    max-width:900px;
+    margin:60px auto;
+    padding:30px;
+    background:#111827;
+    border-radius:20px;
+    box-shadow:0 0 40px rgba(56,189,248,0.1);
+}
+
+/* TITLE */
+h1{
+    text-align:center;
+    color:#38bdf8;
+}
+
+/* SERVICE BOX */
+.service-box{
+    background:#0f172a;
+    padding:20px;
+    border-radius:15px;
+    margin:20px 0;
+}
+
+/* INPUTS */
+input, select{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    background:#1e293b;
+    color:white;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    background:#38bdf8;
+    color:#0b1120;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0284c7;
+    color:white;
+}
+
+/* SUMMARY */
+.summary{
+    background:#0b1224;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+    color:#cbd5e1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="payment-container">
+
+    <h1>💳 Secure Payment</h1>
+
+    <div class="service-box">
+        <h2 id="serviceName">Loading...</h2>
+        <p>Premium VIP Service Booking</p>
+    </div>
+
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email Address">
+    <input type="text" placeholder="Phone Number">
+
+    <select>
+        <option>Credit / Debit Card</option>
+        <option>PayPal</option>
+        <option>Bank Transfer</option>
+    </select>
+
+    <input type="text" placeholder="Card Number">
+
+    <div class="summary" id="summary">
+        Total: $0
+    </div>
+
+    <button onclick="payNow()">Pay Now</button>
+
+</div>
+
+<script>
+
+const prices = {
+    jet: 700,
+    dining: 300,
+    seating: 250,
+    global: 500,
+    support: 150,
+    baggage: 120,
+    limousine: 400,
+    lounge: 350
+};
+
+const params = new URLSearchParams(window.location.search);
+const service = params.get("service");
+
+document.getElementById("serviceName").innerText = service.toUpperCase();
+
+let price = prices[service] || 200;
+
+document.getElementById("summary").innerText = "Total: $" + price;
+
+function payNow(){
+    alert("Payment Successful ✈️ Booking Confirmed!");
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
